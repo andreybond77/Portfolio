@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Андрей Бондарчук — HTML5 Game Developer</title>
+  <meta name="description" content="Портфолио HTML5 Game Developer: 4 браузерные игры на Vanilla JavaScript, Canvas, SVG и Web Audio API. Слоты, ИИ на Minimax, процедурная генерация.">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+
+  <meta property="og:title" content="Андрей Бондарчук — HTML5 Game Developer">
+  <meta property="og:description" content="4 браузерные игры: слоты, ИИ на Minimax, SVG-геометрия. Vanilla JS, Canvas, Web Audio API — без зависимостей.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://andreybond77.github.io/">
+  <meta property="og:image" content="https://andreybond77.github.io/preview.png">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Андрей Бондарчук — HTML5 Game Developer">
+  <meta name="twitter:description" content="4 браузерные игры: слоты, ИИ, SVG. Vanilla JS, Canvas, Web Audio API.">
+
+  <style>
+    :root {
+      --bg: #0f0f17;
+      --bg-card: #17171f;
+      --bg-card-hover: #1e1e28;
+      --border: rgba(255, 255, 255, 0.08);
+      --text: #e8e8f0;
+      --text-dim: #9a9aab;
+      --accent: #ffcc00;
+      --accent-dim: rgba(255, 204, 0, 0.15);
+      --green: #4dff88;
+      --radius: 14px;
+      --max-width: 960px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 40px 20px 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+    a:hover { opacity: 0.8; }
+
+    .container { max-width: var(--max-width); margin: 0 auto; }
+
+    /* ХЕДЕР */
+    .header {
+      text-align: center;
+      margin-bottom: 48px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #ffcc00, #ff8800);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header .role {
+      font-size: clamp(14px, 2.5vw, 17px);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .header .subtitle {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: var(--text-dim);
+      max-width: 640px;
+      margin: 0 auto 14px;
+    }
+
+    .header .counter {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--green);
+      background: rgba(77, 255, 136, 0.1);
+      border: 1px solid rgba(77, 255, 136, 0.25);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 22px;
+    }
+
+    .header .counter .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .header .links {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+
+    .header .links a:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+      opacity: 1;
+    }
+
+    /* СЕКЦИИ */
+    .section { margin-bottom: 52px; }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* О СЕБЕ */
+    .about {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 28px;
+      font-size: 15px;
+      color: var(--text-dim);
+      line-height: 1.7;
+    }
+
+    .about strong { color: var(--text); font-weight: 600; }
+
+    .about .goal {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* КАРТОЧКИ ПРОЕКТОВ */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .project {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project:hover {
+      background: var(--bg-card-hover);
+      border-color: rgba(255, 204, 0, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .project-preview {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 8px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #1e1e28, #2a2a3a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-dim);
+      font-size: 12px;
+      border: 1px dashed var(--border);
+      overflow: hidden;
+    }
+
+    .project-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .project-emoji { font-size: 28px; line-height: 1; flex-shrink: 0; }
+
+    .project-title {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .project-title small {
+      display: block;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-dim);
+      margin-top: 3px;
+    }
+
+    .project-desc {
+      font-size: 14.5px;
+      color: var(--text-dim);
+      margin-bottom: 12px;
+      flex: 1;
+    }
+
+    .project-desc strong { color: var(--text); font-weight: 600; }
+
+    .project-why {
+      font-size: 13px;
+      color: var(--accent);
+      margin-bottom: 16px;
+      padding: 8px 12px;
+      background: rgba(255, 204, 0, 0.06);
+      border-left: 2px solid var(--accent);
+      border-radius: 4px;
+    }
+
+    .project-why strong { color: var(--accent); font-weight: 700; }
+
+    .project-tech {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .project-tech span {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 204, 0, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(255, 204, 0, 0.2);
+    }
+
+    .project-links { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .project-links a {
+      flex: 1;
+      min-width: 120px;
+      text-align: center;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+
+    .project-links .btn-play { background: var(--accent); color: #0f0f17; }
+    .project-links .btn-play:hover { background: #ffe066; opacity: 1; transform: scale(1.02); }
+
+    .project-links .btn-code {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .project-links .btn-code:hover { border-color: var(--accent); color: var(--accent); opacity: 1; }
+
+    /* НАВЫКИ */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-group {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .skill-group h3 {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .skill-group ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .skill-group li {
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    /* ФУТЕР */
+    .footer {
+      text-align: center;
+      padding-top: 40px;
+      border-top: 1px solid var(--border);
+      color: var(--text-dim);
+      font-size: 13px;
+    }
+
+    .footer a { color: var(--accent); }
+
+    .footer .cta {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 12px 28px;
+      background: var(--accent);
+      color: #0f0f17;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+
+    .footer .cta:hover { background: #ffe066; opacity: 1; transform: scale(1.03); }
+
+    /* АДАПТИВНОСТЬ */
+    @media (max-width: 600px) {
+      body { padding: 24px 14px 60px; }
+      .header { margin-bottom: 36px; padding-bottom: 28px; }
+      .projects { grid-template-columns: 1fr; }
+      .project { padding: 20px; }
+      .project-links a { min-width: 100%; }
+      .about { padding: 18px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <header class="header">
+      <h1>Андрей Бондарчук</h1>
+      <p class="role">HTML5 Game Developer</p>
+      <p class="subtitle">
+        Создаю браузерные игры с нуля: от математики слотов до ИИ на Minimax.
+        Vanilla JavaScript, Canvas, SVG, Web Audio API — без зависимостей и сборщиков.
+      </p>
+      <div class="counter">
+        <span class="dot"></span>
+        4 опубликованные игры
+      </div>
+      <div class="links">
+        <a href="https://github.com/andreybond77" target="_blank" rel="noopener">📂 GitHub</a>
+        <a href="mailto:andreybond77@mail.ru">✉️ andreybond77@mail.ru</a>
+        <a href="tel:+79085037759">📞 +7 (908) 503-77-59</a>
+      </div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">👤 О себе</h2>
+      <div class="about">
+        <p>
+          Разрабатываю браузерные игры на чистом JavaScript. За последний год сделал и опубликовал
+          <strong>4 игры</strong> — от слот-автомата с математикой выплат до шашек с ИИ на Minimax.
+          Все проекты — <strong>solo-разработка</strong>: логика, графика, звук, деплой на GitHub Pages.
+        </p>
+        <p class="goal">
+          <strong>Ищу позицию HTML5 Game Developer</strong> в студии, которая делает казуальные или
+          слот-игры. Готов к удалённой работе и релокации. Открыт к тестовым заданиям и code review.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">🎮 Проекты</h2>
+
+      <div class="projects">
+
+        <!-- Slot-Domino -->
+        <article class="project">
+          <div class="project-header">
+            <span class="project-emoji">🎰</span>
+            <div>
+              <div class="project-title">
+                Slot-Domino
+                <small>Слот-автомат на 3 барабанах</small>
+              </div>
+            </div>
+          </div>
+          <p class="project-desc">
+            Слот на 3 барабанах с 5 линиями выплат (до ×5). Реализовал защиту от повторной оплаты
+            (<strong>paidLine</strong>), механику блокировок и переворотов, а также одноразовый «Пересчёт».
+            Все звуки синтезированы через Web Audio API.
+          </p>
+          <div class="project-why">
+            <strong>Для слот-студий:</strong> показывает понимание математики выплат и состояний игры.
+          </div>
+          <div class="project-tech">
+            <span>JavaScript</span>
+            <span>Canvas</span>
+            <span>Web Audio API</span>
+            <span>CSS</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-play" href="https://andreybond77.github.io/Slot-Domino/" target="_blank" rel="noopener">▶ Играть</a>
+            <a class="btn-code" href="https://github.com/andreybond77/Slot-Domino" target="_blank" rel="noopener">Код</a>
+          </div>
+        </article>
+
+        <!-- Demon's Triangle -->
+        <article class="project">
+          <div class="project-header">
+            <span class="project-emoji">🔺</span>
+            <div>
+              <div class="project-title">
+                Demon's Triangle
+                <small>Браузерная слот-игра на SVG</small>
+              </div>
+            </div>
+          </div>
+          <p class="project-desc">
+            Браузерная слот-игра на SVG: три треугольника с цифрами,
+            <strong>76 уникальных орбит</strong>, выигрыш по центру. Vanilla JS, SVG, Web Audio API.
+            Анимация «струйки» через <strong>stroke-dashoffset</strong>, частицы на SVG.
+          </p>
+          <div class="project-why">
+            <strong>Для слот-студий:</strong> показывает SVG-графику, процедурную генерацию и анимации.
+          </div>
+          <div class="project-tech">
+            <span>JavaScript</span>
+            <span>SVG</span>
+            <span>Web Audio API</span>
+            <span>Геометрия</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-play" href="https://andreybond77.github.io/DEMON-S-TRIANGLE/" target="_blank" rel="noopener">▶ Играть</a>
+            <a class="btn-code" href="https://github.com/andreybond77/DEMON-S-TRIANGLE" target="_blank" rel="noopener">Код</a>
+          </div>
+        </article>
+
+        <!-- Dominoes-Quattro -->
+        <article class="project">
+          <div class="project-header">
+            <span class="project-emoji">🁫</span>
+            <div>
+              <div class="project-title">
+                Dominoes-Quattro
+                <small>Домино против ИИ</small>
+              </div>
+            </div>
+          </div>
+          <p class="project-desc">
+            Домино с тремя уровнями сложности. На «Hard» ИИ <strong>просчитывает ответный ход игрока</strong>
+            (эвристика <strong>bestPlayerResponseScore</strong>). Реализовал drag-and-drop панорамирование
+            поля и предпросмотр валидности хода.
+          </p>
+          <div class="project-why">
+            <strong>Для казуальных студий:</strong> показывает игровой ИИ и UX drag-and-drop.
+          </div>
+          <div class="project-tech">
+            <span>JavaScript</span>
+            <span>CSS Grid</span>
+            <span>Web Audio API</span>
+            <span>Game AI</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-play" href="https://andreybond77.github.io/Dominoes_Quattro/" target="_blank" rel="noopener">▶ Играть</a>
+            <a class="btn-code" href="https://github.com/andreybond77/Dominoes_Quattro" target="_blank" rel="noopener">Код</a>
+          </div>
+        </article>
+
+        <!-- Triumvirate -->
+        <article class="project">
+          <div class="project-header">
+            <span class="project-emoji">⚔️</span>
+            <div>
+              <div class="project-title">
+                Triumvirate
+                <small>Шашки с тремя цветами и ИИ</small>
+              </div>
+            </div>
+          </div>
+          <p class="project-desc">
+            Шашки с тремя цветами (α, ω, δ) и иерархией «хищник-жертва». ИИ на
+            <strong>Minimax с alpha-beta pruning</strong> (глубина 3). Интеграция с Yandex Games SDK
+            (с fallback), PWA для офлайн-режима.
+          </p>
+          <div class="project-why">
+            <strong>Для платформенных студий:</strong> показывает алгоритмы, Canvas и работу с SDK.
+          </div>
+          <div class="project-tech">
+            <span>JavaScript</span>
+            <span>Canvas 2D</span>
+            <span>Minimax</span>
+            <span>PWA</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-play" href="https://andreybond77.github.io/Triumvirate/" target="_blank" rel="noopener">▶ Играть</a>
+            <a class="btn-code" href="https://github.com/andreybond77/Triumvirate" target="_blank" rel="noopener">Код</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">🛠 Навыки</h2>
+
+      <div class="skills">
+        <div class="skill-group">
+          <h3>Языки</h3>
+          <ul>
+            <li>JavaScript (ES6+)</li>
+            <li>HTML5</li>
+            <li>CSS3</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Графика и рендеринг</h3>
+          <ul>
+            <li>Canvas 2D</li>
+            <li>SVG</li>
+            <li>CSS-анимации</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Игровые технологии</h3>
+          <ul>
+            <li>Web Audio API</li>
+            <li>Minimax / alpha-beta</li>
+            <li>Процедурная генерация</li>
+            <li>Математика слотов</li>
+            <li>PWA</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <h3>Инструменты</h3>
+          <ul>
+            <li>Git</li>
+            <li>GitHub Pages</li>
+            <li>VS Code</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© 2026 · Сделано на чистом HTML/CSS без фреймворков</p>
+      <p style="margin-top: 8px;">
+        <a href="https://github.com/andreybond77" target="_blank" rel="noopener">GitHub</a> ·
+        <a href="mailto:andreybond77@mail.ru">andreybond77@mail.ru</a> ·
+        <a href="tel:+79085037759">+7 (908) 503-77-59</a>
+      </p>
+      <a class="cta" href="mailto:andreybond77@mail.ru?subject=Вакансия%20HTML5%20Game%20Developer">
+        ✉️ Написать мне
+      </a>
+    </footer>
+
+  </div>
+
+</body>
+</html>
