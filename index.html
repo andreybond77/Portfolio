@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Андрей Бондарчук — HTML5 Game Developer</title>
-  <meta name="description" content="Портфолио HTML5 Game Developer: 4 браузерные игры на Vanilla JavaScript, Canvas, SVG и Web Audio API. Слоты, ИИ на Minimax, процедурная генерация.">
+  <meta name="description" content="Портфолио HTML5 Game Developer: браузерные игры на Vanilla JavaScript, Canvas, SVG и Web Audio API. Слоты, ИИ на Minimax, процедурная генерация.">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 
   <meta property="og:title" content="Андрей Бондарчук — HTML5 Game Developer">
-  <meta property="og:description" content="4 браузерные игры: слоты, ИИ на Minimax, SVG-геометрия. Vanilla JS, Canvas, Web Audio API — без зависимостей.">
+  <meta property="og:description" content="Браузерные игры: слоты, ИИ на Minimax, SVG-геометрия. Vanilla JS, Canvas, Web Audio API — без зависимостей.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andreybond77.github.io/">
   <meta property="og:image" content="https://andreybond77.github.io/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Андрей Бондарчук — HTML5 Game Developer">
-  <meta name="twitter:description" content="4 браузерные игры: слоты, ИИ, SVG. Vanilla JS, Canvas, Web Audio API.">
+  <meta name="twitter:description" content="Браузерные игры: слоты, ИИ, SVG. Vanilla JS, Canvas, Web Audio API.">
 
   <style>
     :root {
@@ -82,35 +82,7 @@
       font-size: clamp(15px, 2.5vw, 18px);
       color: var(--text-dim);
       max-width: 640px;
-      margin: 0 auto 14px;
-    }
-
-    .header .counter {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--green);
-      background: rgba(77, 255, 136, 0.1);
-      border: 1px solid rgba(77, 255, 136, 0.25);
-      padding: 6px 16px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-    }
-
-    .header .counter .dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
-      animation: pulse 2s ease-in-out infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50%       { opacity: 0.5; transform: scale(1.3); }
+      margin: 0 auto 22px;
     }
 
     .header .links {
@@ -400,10 +372,6 @@
         Создаю браузерные игры с нуля: от математики слотов до ИИ на Minimax.
         Vanilla JavaScript, Canvas, SVG, Web Audio API — без зависимостей и сборщиков.
       </p>
-      <div class="counter">
-        <span class="dot"></span>
-        4 опубликованные игры
-      </div>
       <div class="links">
         <a href="https://github.com/andreybond77" target="_blank" rel="noopener">📂 GitHub</a>
         <a href="mailto:andreybond77@mail.ru">✉️ andreybond77@mail.ru</a>
@@ -415,8 +383,8 @@
       <h2 class="section-title">👤 О себе</h2>
       <div class="about">
         <p>
-          Разрабатываю браузерные игры на чистом JavaScript. За последний год сделал и опубликовал
-          <strong>4 игры</strong> — от слот-автомата с математикой выплат до шашек с ИИ на Minimax.
+          Разрабатываю браузерные игры на чистом JavaScript. Сделал и опубликовал
+          <strong>несколько игр</strong> — от слот-автомата с математикой выплат до шашек с ИИ на Minimax.
           Все проекты — <strong>solo-разработка</strong>: логика, графика, звук, деплой на GitHub Pages.
         </p>
        <!--
@@ -554,6 +522,46 @@
           <div class="project-links">
             <a class="btn-play" href="https://andreybond77.github.io/Triumvirate/" target="_blank" rel="noopener">▶ Играть</a>
             <a class="btn-code" href="https://github.com/andreybond77/Triumvirate" target="_blank" rel="noopener">Код</a>
+          </div>
+        </article>
+
+        <!-- Safecracker -->
+        <article class="project">
+          <div class="project-preview">
+            <img src="https://andreybond77.github.io/Safecracker/imag/background.png"
+                 alt="Safecracker — браузерная головоломка-сейф"
+                 loading="lazy">
+          </div>
+          <div class="project-header">
+            <span class="project-emoji">🔐</span>
+            <div>
+              <div class="project-title">
+                Safecracker
+                <small>Головоломка-сейф с тремя лимбами</small>
+              </div>
+            </div>
+          </div>
+          <p class="project-desc">
+            Браузерная головоломка: соберите код, вращая три лимба вокруг центра и перетаскивая
+            солнечную шестерёнку. <strong>4 уровня сложности</strong> (3–6 цифр на лимбе),
+            статистика и звук в <strong>localStorage</strong>, звуковые эффекты синтезируются через
+            <strong>Web Audio API</strong>. Поле — <strong>SVG</strong>, экран победы — <strong>Canvas</strong>
+            с салютом и денежным дождём.
+          </p>
+          <div class="project-why">
+            <strong>Для казуальных студий:</strong> показывает SVG-геометрию, drag-and-drop,
+            адаптивность под touch и работу со состоянием игры.
+          </div>
+          <div class="project-tech">
+            <span>JavaScript</span>
+            <span>SVG</span>
+            <span>Web Audio API</span>
+            <span>Canvas</span>
+            <span>localStorage</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-play" href="https://andreybond77.github.io/Safecracker/" target="_blank" rel="noopener">▶ Играть</a>
+            <a class="btn-code" href="https://github.com/andreybond77/Safecracker" target="_blank" rel="noopener">Код</a>
           </div>
         </article>
 
