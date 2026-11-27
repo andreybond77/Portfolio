@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Андрей Бондарчук — HTML5 Game Developer</title>
-  <meta name="description" content="Портфолио HTML5 Game Developer: браузерные игры на Vanilla JavaScript, Canvas, SVG и Web Audio API. Слоты, ИИ на Minimax, процедурная генерация.">
+  <meta name="description" content="Портфолио HTML5 Game Developer: браузерные игры на Vanilla JavaScript, Canvas, SVG и Web Audio API. Слоты, ИИ на Minimax, треугольное домино, процедурная генерация.">
 
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
 
   <meta property="og:title" content="Андрей Бондарчук — HTML5 Game Developer">
-  <meta property="og:description" content="Браузерные игры: слоты, ИИ на Minimax, SVG-геометрия. Vanilla JS, Canvas, Web Audio API — без зависимостей.">
+  <meta property="og:description" content="Браузерные игры: слоты, ИИ на Minimax, SVG-геометрия, треугольное домино. Vanilla JS, Canvas, Web Audio API — без зависимостей.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://andreybond77.github.io/">
   <meta property="og:image" content="https://andreybond77.github.io/preview.png">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Андрей Бондарчук — HTML5 Game Developer">
-  <meta name="twitter:description" content="Браузерные игры: слоты, ИИ, SVG. Vanilla JS, Canvas, Web Audio API.">
+  <meta name="twitter:description" content="Браузерные игры: слоты, ИИ, SVG, треугольное домино. Vanilla JS, Canvas, Web Audio API.">
 
   <style>
     :root {
@@ -233,6 +233,14 @@
     }
 
     .project-desc strong { color: var(--text); font-weight: 600; }
+    .project-desc code {
+      font-family: 'SF Mono', Menlo, Consolas, monospace;
+      font-size: 12.5px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--accent);
+    }
 
     .project-why {
       font-size: 13px;
@@ -522,6 +530,41 @@
           <div class="project-links">
             <a class="btn-play" href="https://andreybond77.github.io/Triumvirate/" target="_blank" rel="noopener">▶ Играть</a>
             <a class="btn-code" href="https://github.com/andreybond77/Triumvirate" target="_blank" rel="noopener">Код</a>
+          </div>
+        </article>
+
+        <!-- Triodemino — Demon's Dominoes -->
+        <article class="project">
+          <div class="project-header">
+            <span class="project-emoji">🔺</span>
+            <div>
+              <div class="project-title">
+                Triodemino — Demon's Dominoes
+                <small>Треугольное домино против ИИ</small>
+              </div>
+            </div>
+          </div>
+          <p class="project-desc">
+            Браузерная игра в треугольное домино на гексагональном поле 18×18.
+            <strong>56 уникальных триомино</strong>, три уровня сложности ИИ, перестановка сторон
+            и поворот костяшек на 60°. Камера с зумом и инерцией, drag-and-drop, предпросмотр
+            валидности хода. PWA с офлайн-режимом, статистика в <code>localStorage</code>.
+          </p>
+          <div class="project-why">
+            <strong>Для казуальных студий:</strong> показывает Canvas-рендеринг с камерой,
+            игровой ИИ с эвристикой и полноценный PWA-цикл.
+          </div>
+          <div class="project-tech">
+            <span>JavaScript</span>
+            <span>Canvas 2D</span>
+            <span>Web Audio API</span>
+            <span>PWA</span>
+            <span>Game AI</span>
+            <span>localStorage</span>
+          </div>
+          <div class="project-links">
+            <a class="btn-play" href="https://andreybond77.github.io/triomino/" target="_blank" rel="noopener">▶ Играть</a>
+            <a class="btn-code" href="https://github.com/andreybond77/triomino" target="_blank" rel="noopener">Код</a>
           </div>
         </article>
 
